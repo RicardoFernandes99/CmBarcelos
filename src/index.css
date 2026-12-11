@@ -10,15 +10,15 @@
   --color-brand-mid: #005e80;
   --color-brand-soft: #4e8fa5;
   --color-brand-tint: #e3eef1;
-  --color-brand-wash: #f0f6f7;
+  --color-brand-wash: #f2f7f8;
   --color-accent: #c44d00; /* laranja do site, escurecido para contraste AA */
 
-  --color-paper: #f6f4ef;
+  --color-paper: #ffffff;
   --color-surface: #ffffff;
   --color-ink: #14262c;
   --color-ink-soft: #4a5c62;
   --color-ink-faint: #6d7c81;
-  --color-line: #e2e0da;
+  --color-line: #e3e8ea;
 
   --font-sans: 'PT Sans', system-ui, sans-serif;
   --font-display: 'Marcellus', 'PT Sans', serif;

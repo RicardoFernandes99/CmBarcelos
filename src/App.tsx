@@ -1,8 +1,8 @@
-import { Home as HomeIcon, LayoutGrid, Newspaper, Search as SearchIcon, Menu } from 'lucide-react'
 import { useEffect, useRef } from 'react'
-import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { Toaster } from 'sonner'
 import { SessionProvider } from './ui'
+import { MenuProvider, SideMenu } from './SideMenu'
 import Home from './screens/Home'
 import Search from './screens/Search'
 import Services from './screens/Services'
@@ -18,42 +18,6 @@ import Agenda from './screens/Agenda'
 import EventDetail from './screens/EventDetail'
 import Feedback from './screens/Feedback'
 import More from './screens/More'
-
-const tabs = [
-  { to: '/', label: 'Início', icon: HomeIcon, end: true },
-  { to: '/servicos', label: 'Serviços', icon: LayoutGrid },
-  { to: '/pesquisa', label: 'Pesquisa', icon: SearchIcon },
-  { to: '/noticias', label: 'Notícias', icon: Newspaper },
-  { to: '/mais', label: 'Mais', icon: Menu },
-]
-
-function TabBar() {
-  return (
-    <nav className="z-30 grid shrink-0 grid-cols-5 border-t border-line bg-surface/95 pb-[max(env(safe-area-inset-bottom),6px)] backdrop-blur-md">
-      {tabs.map(({ to, label, icon: Icon, end }) => (
-        <NavLink
-          key={to}
-          to={to}
-          end={end}
-          className={({ isActive }) =>
-            `press flex flex-col items-center gap-0.5 pt-2 pb-1 text-[11.5px] font-bold transition-colors duration-150 ${
-              isActive ? 'text-brand' : 'text-ink-faint'
-            }`
-          }
-        >
-          {({ isActive }) => (
-            <>
-              <span className={`grid h-7 w-14 place-items-center rounded-full transition-colors duration-200 ${isActive ? 'bg-brand-tint' : ''}`}>
-                <Icon className="size-[21px]" strokeWidth={isActive ? 2.3 : 1.9} />
-              </span>
-              {label}
-            </>
-          )}
-        </NavLink>
-      ))}
-    </nav>
-  )
-}
 
 function Screens() {
   const loc = useLocation()
@@ -89,8 +53,12 @@ function Screens() {
 }
 
 function StatusBar() {
+  const home = useLocation().pathname === '/'
   return (
-    <div className="hidden h-11 shrink-0 items-center justify-between bg-paper px-7 text-[14px] font-bold sm:flex" aria-hidden>
+    <div
+      className={`hidden h-11 shrink-0 items-center justify-between px-7 text-[14px] font-bold transition-colors duration-200 sm:flex ${home ? 'bg-brand text-white' : 'bg-paper'}`}
+      aria-hidden
+    >
       <span className="tabular">9:41</span>
       <span className="absolute left-1/2 top-2.5 h-7 w-28 -translate-x-1/2 rounded-full bg-black" />
       <span className="flex items-center gap-1.5">
@@ -105,6 +73,7 @@ export default function App() {
   return (
     <HashRouter>
       <SessionProvider>
+       <MenuProvider>
         <div className="flex h-full items-center justify-center sm:p-6">
           <aside className="mr-14 hidden max-w-72 lg:block">
             <img src="./img/logo.jpg" alt="Município de Barcelos" className="mb-6 w-28 mix-blend-multiply" />
@@ -120,7 +89,7 @@ export default function App() {
           >
             <StatusBar />
             <Screens />
-            <TabBar />
+            <SideMenu />
             <Toaster
               position="top-center"
               offset={56}
@@ -130,6 +99,7 @@ export default function App() {
             />
           </div>
         </div>
+       </MenuProvider>
       </SessionProvider>
     </HashRouter>
   )

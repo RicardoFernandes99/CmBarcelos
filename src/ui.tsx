@@ -1,4 +1,5 @@
-import { ChevronLeft, ChevronRight, ExternalLink, type LucideIcon } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ExternalLink, Menu, type LucideIcon } from 'lucide-react'
+import { useMenu } from './SideMenu'
 import { createContext, useContext, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
@@ -29,23 +30,45 @@ export const useSession = () => useContext(SessionCtx)
 
 /* ---------- Cabeçalho de ecrã ---------- */
 
-export function ScreenHeader({ title, back = true, action }: { title: string; back?: boolean; action?: ReactNode }) {
+export function MenuButton({ light = false }: { light?: boolean }) {
+  const { setOpen } = useMenu()
+  return (
+    <button
+      onClick={() => setOpen(true)}
+      aria-label="Abrir menu"
+      className={`press grid size-11 shrink-0 place-items-center rounded-full ${light ? 'text-white hover:bg-white/10' : 'text-brand hover:bg-brand-tint'}`}
+    >
+      <Menu className="size-6" strokeWidth={2.1} />
+    </button>
+  )
+}
+
+/** back=true: ecrã de detalhe (voltar à esquerda, menu à direita). back=false: ecrã principal (menu + logótipo). */
+export function ScreenHeader({ title, back = true, action }: { title?: string; back?: boolean; action?: ReactNode }) {
   const nav = useNavigate()
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center gap-1 border-b border-line/70 bg-paper/90 px-2 backdrop-blur-md">
+    <header className="sticky top-0 z-20 flex h-14 items-center gap-1 border-b border-line bg-white/92 px-2 backdrop-blur-md">
       {back ? (
         <button
           onClick={() => (window.history.length > 1 ? nav(-1) : nav('/'))}
-          className="press grid size-11 place-items-center rounded-full text-brand hover:bg-brand-tint"
+          className="press grid size-11 shrink-0 place-items-center rounded-full text-brand hover:bg-brand-tint"
           aria-label="Voltar"
         >
           <ChevronLeft className="size-6" strokeWidth={2.2} />
         </button>
       ) : (
-        <div className="w-3" />
+        <MenuButton />
       )}
-      <h1 className="min-w-0 flex-1 truncate text-[17px] font-bold">{title}</h1>
+      {back ? (
+        <h1 className="min-w-0 flex-1 truncate text-[17px] font-bold">{title}</h1>
+      ) : (
+        <Link to="/" className="flex flex-1 flex-col leading-none text-brand" aria-label="Município de Barcelos, início">
+          <span className="font-display text-[20px] tracking-[0.12em]">BARCELOS</span>
+          <span className="mt-0.5 pl-[0.15em] text-[9.5px] font-bold tracking-[0.3em]">MUNICÍPIO</span>
+        </Link>
+      )}
       {action}
+      {back && <MenuButton />}
     </header>
   )
 }
@@ -169,7 +192,7 @@ export function Segmented<T extends string>({
 }) {
   const idx = options.findIndex((o) => o.value === value)
   return (
-    <div className="relative mx-4 grid rounded-xl bg-[#e8e6e0] p-1" style={{ gridTemplateColumns: `repeat(${options.length}, 1fr)` }}>
+    <div className="relative mx-4 grid rounded-xl bg-[#eef2f3] p-1" style={{ gridTemplateColumns: `repeat(${options.length}, 1fr)` }}>
       <span
         className="absolute inset-y-1 left-1 rounded-lg bg-surface shadow-[0_1px_3px_rgb(20_38_44/0.12)] transition-transform duration-250 ease-[var(--ease-out)]"
         style={{ width: `calc((100% - 8px) / ${options.length})`, transform: `translateX(${idx * 100}%)` }}
@@ -193,7 +216,7 @@ export function Badge({ children, tone = 'brand' }: { children: ReactNode; tone?
   const t = {
     brand: 'bg-brand-tint text-brand-deep',
     ok: 'bg-[#e4f2e1] text-[#2f6a2a]',
-    muted: 'bg-[#ecebe6] text-ink-soft',
+    muted: 'bg-[#eef1f2] text-ink-soft',
   }[tone]
   return <span className={`inline-flex h-6 items-center rounded-md px-2 text-[12.5px] font-bold ${t}`}>{children}</span>
 }

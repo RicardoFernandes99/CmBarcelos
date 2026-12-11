@@ -1,14 +1,14 @@
 import { Building, Compass, FileText, Info, Landmark, MessageSquareHeart, Phone, PiggyBank, Shield, Vote } from 'lucide-react'
-import { Badge, Group, Row, useSession } from '../ui'
+import { Badge, Group, Row, ScreenHeader, useSession } from '../ui'
 
 export default function More() {
   const { submissions } = useSession()
   return (
     <div>
+      <ScreenHeader back={false} />
       <div className="flex items-center gap-4 px-5 pb-5 pt-5">
-        <img src="./img/logo.jpg" alt="Município de Barcelos" className="size-16 rounded-2xl mix-blend-multiply" />
-        <div>
-          <h1 className="font-display text-[26px] leading-tight text-brand-deep">Mais</h1>
+                <div>
+          <h1 className="font-display text-[26px] leading-tight text-brand-deep">Os meus pedidos e mais</h1>
           <p className="text-[14px] text-ink-soft">Município de Barcelos</p>
         </div>
       </div>
