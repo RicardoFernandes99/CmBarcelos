@@ -1,3 +1,4 @@
+import DragScroll from '../DragScroll'
 import { CalendarDays, FileText, LayoutGrid, Newspaper, Search as SearchIcon, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { allServices, events, formatDate, news } from '../data'
@@ -47,12 +48,12 @@ export default function Search() {
           )}
         </div>
         {results && (
-          <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4">
+          <DragScroll className="-mx-4 mt-3 gap-2 px-4">
             <Chip active={filter === 'all'} onClick={() => setFilter('all')}>Tudo · {total}</Chip>
             <Chip active={filter === 'services'} onClick={() => setFilter('services')}>Serviços · {results.services.length}</Chip>
             <Chip active={filter === 'news'} onClick={() => setFilter('news')}>Notícias · {results.news.length}</Chip>
             <Chip active={filter === 'events'} onClick={() => setFilter('events')}>Agenda · {results.events.length}</Chip>
-          </div>
+          </DragScroll>
         )}
       </div>
 

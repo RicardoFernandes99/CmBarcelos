@@ -1,3 +1,4 @@
+import DragScroll from '../DragScroll'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { formatDate, news } from '../data'
@@ -14,13 +15,13 @@ export default function NewsList() {
     <div>
       <ScreenHeader back={false} />
       <PageTitle title="Notícias" />
-      <div className="no-scrollbar sticky top-14 z-10 flex gap-2 overflow-x-auto bg-paper/95 px-4 py-2 backdrop-blur-md">
+      <DragScroll className="sticky top-14 z-10 gap-2 bg-paper/95 px-4 py-2 backdrop-blur-md">
         {cats.map((c) => (
           <Chip key={c} active={c === cat} onClick={() => setCat(c)}>
             {c}
           </Chip>
         ))}
-      </div>
+      </DragScroll>
 
       {first && (
         <Link key={first.id + cat} to={`/noticias/${first.id}`} className="press mx-4 mt-3 block overflow-hidden rounded-2xl bg-surface ring-1 ring-line">

@@ -1,3 +1,4 @@
+import DragScroll from '../DragScroll'
 import { MapPin } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -13,13 +14,13 @@ export default function Agenda() {
   return (
     <div>
       <ScreenHeader title="Agenda" />
-      <div className="no-scrollbar flex gap-2 overflow-x-auto px-4 pt-4">
+      <DragScroll className="gap-2 px-4 pt-3 pb-1">
         {cats.map((c) => (
           <Chip key={c} active={c === cat} onClick={() => setCat(c)}>
             {c}
           </Chip>
         ))}
-      </div>
+      </DragScroll>
       <h2 className="mt-5 px-5 text-[13px] font-bold capitalize text-ink-soft">{formatDate('2026-12-01', { month: 'long', year: 'numeric' })}</h2>
       <ul key={cat} className="stagger mt-2 space-y-2 px-4">
         {list.map((e) => (

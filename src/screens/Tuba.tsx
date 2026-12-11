@@ -1,3 +1,4 @@
+import DragScroll from '../DragScroll'
 import { ArrowLeftRight, Clock } from 'lucide-react'
 import { useState } from 'react'
 import { busLines } from '../data'
@@ -23,7 +24,7 @@ export default function Tuba() {
       <ScreenHeader title="Autocarros TUBA" />
       <img src="./img/tuba.jpg" alt="Autocarro TUBA" className="aspect-[16/7] w-full object-cover" />
 
-      <div className="no-scrollbar mt-4 flex gap-2 overflow-x-auto px-4" role="tablist">
+      <DragScroll className="mt-3 py-1 gap-2 px-4" role="tablist">
         {busLines.map((l) => (
           <button
             key={l.id}
@@ -40,7 +41,7 @@ export default function Tuba() {
             {l.to}
           </button>
         ))}
-      </div>
+      </DragScroll>
 
       <section className="mx-4 mt-4 rounded-2xl bg-surface p-4 ring-1 ring-line">
         <div className="flex items-center gap-3">

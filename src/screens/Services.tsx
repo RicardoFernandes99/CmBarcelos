@@ -1,3 +1,4 @@
+import DragScroll from '../DragScroll'
 import { iconMap } from '../icons'
 import { serviceGroups } from '../data'
 import { Group, PageTitle, Row, ScreenHeader } from '../ui'
@@ -7,7 +8,7 @@ export default function Services() {
     <div>
       <ScreenHeader back={false} />
       <PageTitle title="Serviços" />
-      <div className="no-scrollbar sticky top-14 z-10 flex gap-2 overflow-x-auto bg-paper/95 px-4 py-2 backdrop-blur-md">
+      <DragScroll className="sticky top-14 z-10 gap-2 bg-paper/95 px-4 py-2 backdrop-blur-md">
         {serviceGroups.map((g) => (
           <a
             key={g.id}
@@ -21,7 +22,7 @@ export default function Services() {
             {g.name}
           </a>
         ))}
-      </div>
+      </DragScroll>
       <div className="mt-3 space-y-6">
         {serviceGroups.map((g) => {
           const Icon = iconMap[g.icon]
