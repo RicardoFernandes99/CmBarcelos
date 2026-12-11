@@ -1,6 +1,7 @@
 import { ArrowRight, Bus, CalendarDays, MapPin, MessagesSquare, Phone, Search, Utensils, Waves, Megaphone } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { contacts, events, formatDate, news } from '../data'
+import { events, formatDate, news } from '../data'
+import Carousel from '../Carousel'
 import { MenuButton, useSession } from '../ui'
 
 const quick = [
@@ -94,10 +95,15 @@ export default function Home() {
             Ver todas
           </Link>
         </div>
-        <div className="no-scrollbar mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-1">
+        <Carousel>
           {news.slice(0, 5).map((n) => (
-            <Link key={n.id} to={`/noticias/${n.id}`} className="press w-[260px] shrink-0 snap-start overflow-hidden rounded-2xl bg-surface ring-1 ring-line">
-              <img src={n.image} alt="" className="aspect-[16/10] w-full object-cover" loading="lazy" />
+            <Link
+              key={n.id}
+              to={`/noticias/${n.id}`}
+              draggable={false}
+              className="press w-[85%] shrink-0 snap-start overflow-hidden rounded-2xl bg-surface ring-1 ring-line"
+            >
+              <img src={n.image} alt="" draggable={false} className="aspect-[16/10] w-full object-cover" loading="lazy" />
               <div className="p-3">
                 <p className="text-[12.5px] font-bold text-brand">
                   {n.category} · {formatDate(n.date)}
@@ -106,21 +112,7 @@ export default function Home() {
               </div>
             </Link>
           ))}
-        </div>
-      </section>
-
-      <section className="mx-4 mt-8 rounded-2xl bg-surface p-4 ring-1 ring-line">
-        <p className="text-[13px] font-bold text-ink-soft">Câmara Municipal</p>
-        <p className="mt-1 text-[15px] font-bold">{contacts.hours}</p>
-        <p className="mt-0.5 text-[13.5px] text-ink-soft">{contacts.address}</p>
-        <div className="mt-3 flex gap-2">
-          <a href={`tel:${contacts.phone.replace(/\s/g, '')}`} className="press flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-brand text-[14px] font-bold text-white">
-            <Phone className="size-4" /> Ligar
-          </a>
-          <Link to="/contactos" className="press flex h-11 flex-1 items-center justify-center rounded-xl bg-brand-tint text-[14px] font-bold text-brand-deep">
-            Mais contactos
-          </Link>
-        </div>
+        </Carousel>
       </section>
     </div>
   )
