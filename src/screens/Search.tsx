@@ -24,6 +24,8 @@ export default function Search() {
   }, [term])
 
   const total = results ? results.services.length + results.news.length + results.events.length : 0
+  // se o filtro escolhido ficar sem resultados, volta a 'Tudo'
+  const activeFilter = results && filter !== 'all' && results[filter].length === 0 ? 'all' : filter
 
   return (
     <div>
@@ -47,12 +49,18 @@ export default function Search() {
             </button>
           )}
         </div>
-        {results && (
+        {results && total > 0 && (
           <DragScroll className="-mx-4 mt-3 gap-2 px-4">
-            <Chip active={filter === 'all'} onClick={() => setFilter('all')}>Tudo · {total}</Chip>
-            <Chip active={filter === 'services'} onClick={() => setFilter('services')}>Serviços · {results.services.length}</Chip>
-            <Chip active={filter === 'news'} onClick={() => setFilter('news')}>Notícias · {results.news.length}</Chip>
-            <Chip active={filter === 'events'} onClick={() => setFilter('events')}>Agenda · {results.events.length}</Chip>
+            <Chip active={activeFilter === 'all'} onClick={() => setFilter('all')}>Tudo · {total}</Chip>
+            {results.services.length > 0 && (
+              <Chip active={activeFilter === 'services'} onClick={() => setFilter('services')}>Serviços · {results.services.length}</Chip>
+            )}
+            {results.news.length > 0 && (
+              <Chip active={activeFilter === 'news'} onClick={() => setFilter('news')}>Notícias · {results.news.length}</Chip>
+            )}
+            {results.events.length > 0 && (
+              <Chip active={activeFilter === 'events'} onClick={() => setFilter('events')}>Agenda · {results.events.length}</Chip>
+            )}
           </DragScroll>
         )}
       </div>
@@ -80,21 +88,21 @@ export default function Search() {
 
       {results && (
         <div className="space-y-6 pt-2">
-          {(filter === 'all' || filter === 'services') && results.services.length > 0 && (
+          {(activeFilter === 'all' || activeFilter === 'services') && results.services.length > 0 && (
             <Group title="Serviços">
               {results.services.map((s) => (
                 <Row key={s.id} icon={LayoutGrid} title={s.name} subtitle={s.desc} to={s.route} href={s.external} />
               ))}
             </Group>
           )}
-          {(filter === 'all' || filter === 'news') && results.news.length > 0 && (
+          {(activeFilter === 'all' || activeFilter === 'news') && results.news.length > 0 && (
             <Group title="Notícias">
               {results.news.map((n) => (
                 <Row key={n.id} icon={Newspaper} title={n.title} subtitle={formatDate(n.date, { day: 'numeric', month: 'long' })} to={`/noticias/${n.id}`} />
               ))}
             </Group>
           )}
-          {(filter === 'all' || filter === 'events') && results.events.length > 0 && (
+          {(activeFilter === 'all' || activeFilter === 'events') && results.events.length > 0 && (
             <Group title="Agenda">
               {results.events.map((e) => (
                 <Row key={e.id} icon={CalendarDays} title={e.title} subtitle={`${formatDate(e.date)} · ${e.place}`} to={`/agenda/${e.id}`} />
