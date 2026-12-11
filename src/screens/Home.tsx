@@ -24,7 +24,7 @@ export default function Home() {
 
   return (
     <div>
-      <section className="relative bg-brand px-5 pb-16 pt-3 text-white">
+      <section className="no-enter relative bg-brand px-5 pb-16 pt-3 text-white">
         <div className="-mx-3 flex items-center gap-1">
           <MenuButton light />
           <img src="./img/logo-branco.png" alt="Município de Barcelos" className="mr-auto h-12 w-auto" />

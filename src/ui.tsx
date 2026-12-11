@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, ExternalLink, Menu, type LucideIcon } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Menu, type LucideIcon } from 'lucide-react'
 import { useMenu } from './SideMenu'
 import { createContext, useContext, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -70,6 +70,16 @@ export function ScreenHeader({ title, back = true, action }: { title?: string; b
       {action}
       {back && <MenuButton />}
     </header>
+  )
+}
+
+/** Título dos ecrãs principais: mesmas medidas em todos para não haver saltos entre páginas. */
+export function PageTitle({ title, subtitle }: { title: string; subtitle?: string }) {
+  return (
+    <div className="px-5 pb-3 pt-5">
+      <h1 className="font-display text-[26px] leading-tight text-brand-deep">{title}</h1>
+      {subtitle && <p className="mt-1 text-[14px] text-ink-soft">{subtitle}</p>}
+    </div>
   )
 }
 
@@ -166,6 +176,16 @@ export const inputCls = (err?: string) =>
   `w-full rounded-xl border bg-surface px-3.5 py-3 text-[15px] outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-ink-faint focus:border-brand focus:shadow-[0_0_0_3px_var(--color-brand-tint)] ${
     err ? 'border-[#b42318]' : 'border-line'
   }`
+
+/** Select com seta própria, alinhada ao padding dos campos (a seta nativa fica colada à margem). */
+export function Select({ className = '', ...rest }: React.SelectHTMLAttributes<HTMLSelectElement>) {
+  return (
+    <div className="relative">
+      <select {...rest} className={`${inputCls()} appearance-none pr-11 ${className}`} />
+      <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-ink-faint" />
+    </div>
+  )
+}
 
 export function Chip({ active, children, onClick }: { active?: boolean; children: ReactNode; onClick?: () => void }) {
   return (

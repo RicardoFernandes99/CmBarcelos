@@ -1,17 +1,12 @@
-import { Building, Compass, FileText, Info, Landmark, MessageSquareHeart, Phone, PiggyBank, Shield, Vote } from 'lucide-react'
-import { Badge, Group, Row, ScreenHeader, useSession } from '../ui'
+import { Building, Compass, FileText, Landmark, MessageSquareHeart, Phone, PiggyBank, Shield, Vote } from 'lucide-react'
+import { Badge, Group, PageTitle, Row, ScreenHeader, useSession } from '../ui'
 
 export default function More() {
   const { submissions } = useSession()
   return (
     <div>
       <ScreenHeader back={false} />
-      <div className="flex items-center gap-4 px-5 pb-5 pt-5">
-                <div>
-          <h1 className="font-display text-[26px] leading-tight text-brand-deep">Os meus pedidos e mais</h1>
-          <p className="text-[14px] text-ink-soft">Município de Barcelos</p>
-        </div>
-      </div>
+      <PageTitle title="Os meus pedidos e mais" subtitle="Acompanhe os seus pedidos e conheça o Município." />
 
       <div className="space-y-6">
         <Group title="Os meus pedidos">
@@ -53,13 +48,6 @@ export default function More() {
           <Row icon={Shield} title="Política de privacidade" href="https://www.cm-barcelos.pt/politica-de-privacidade/" />
         </Group>
 
-        <div className="mx-4 flex gap-3 rounded-2xl bg-brand-wash p-4 text-[13.5px] leading-relaxed text-ink-soft">
-          <Info className="mt-0.5 size-5 shrink-0 text-brand" />
-          <p>
-            <b className="text-ink">Protótipo académico.</b> Trabalho da UC de Interação e Experiência do Utilizador (IPVC, 2026/27). Não é uma app oficial do
-            Município de Barcelos. Logótipo e imagens pertencem ao Município.
-          </p>
-        </div>
       </div>
     </div>
   )

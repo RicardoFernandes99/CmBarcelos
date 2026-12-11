@@ -82,7 +82,7 @@ export function SideMenu() {
         <div className="bg-brand px-5 pb-5 pt-6">
           <img src="./img/logo-branco.png" alt="Município de Barcelos" className="h-12" />
         </div>
-        <div className="scroll-area flex-1 overflow-y-auto py-3">
+        <div className="flex-1 overflow-y-auto py-3">
           {sections.map((s, i) => (
             <div key={i} className={i > 0 ? 'mt-3 border-t border-line pt-3' : ''}>
               {s.title && <p className="px-6 pb-1 pt-1 text-[12.5px] font-bold text-ink-faint">{s.title}</p>}

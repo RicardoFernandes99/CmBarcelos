@@ -72,17 +72,18 @@ select {
   transform: scale(0.97);
 }
 
-.scroll-area {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-line) transparent;
-}
-.no-scrollbar {
+/* App móvel: nunca mostrar barras de scroll */
+* {
   scrollbar-width: none;
 }
-.no-scrollbar::-webkit-scrollbar {
+*::-webkit-scrollbar {
   display: none;
 }
 
+/* Só o conteúdo entra animado; o cabeçalho fica fixo entre ecrãs (sem layout shift) */
+.screen > * > :not(header):not(.no-enter) {
+  animation: screen-in 260ms var(--ease-out) both;
+}
 .screen-enter {
   animation: screen-in 260ms var(--ease-out) both;
 }
@@ -117,6 +118,7 @@ select {
   .success-pop {
     animation: fade 200ms ease both;
   }
+  .screen > * > :not(header),
   .screen-enter,
   .stagger > * {
     animation: fade 180ms ease both;

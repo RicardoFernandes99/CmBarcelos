@@ -2,7 +2,7 @@ import { Loader2 } from 'lucide-react'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { requestSubjects } from '../data'
-import { Button, Field, inputCls, ScreenHeader, useSession, type Submission } from '../ui'
+import { Button, Field, inputCls, ScreenHeader, Select, useSession, type Submission } from '../ui'
 import Success from './Success'
 
 type Errors = Partial<Record<'name' | 'email' | 'nif' | 'message' | 'date', string>>
@@ -64,16 +64,15 @@ export default function Atendimento() {
   return (
     <div>
       <ScreenHeader title="Atendimento online" />
-      <p className="px-5 pt-4 text-[14.5px] leading-relaxed text-ink-soft">Faça o seu pedido à Câmara sem sair de casa. Os campos com * são obrigatórios.</p>
-      <form onSubmit={submit} noValidate className="mt-5 space-y-5 px-4">
+      <form onSubmit={submit} noValidate className="space-y-5 px-4 pt-5">
         <Field label="Assunto *">
-          <select value={subject} onChange={(e) => setSubject(e.target.value)} className={inputCls()}>
+          <Select value={subject} onChange={(e) => setSubject(e.target.value)}>
             {requestSubjects.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.label}
               </option>
             ))}
-          </select>
+          </Select>
         </Field>
         <Field label="Nome *" error={errors.name}>
           <input value={form.name} onChange={set('name')} autoComplete="name" className={inputCls(errors.name)} placeholder="Nome completo" />
@@ -126,7 +125,6 @@ export default function Atendimento() {
             'Enviar pedido'
           )}
         </Button>
-        <p className="text-center text-[12.5px] text-ink-faint">Protótipo: nenhum dado é enviado ou guardado.</p>
       </form>
     </div>
   )

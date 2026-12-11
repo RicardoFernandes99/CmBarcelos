@@ -1,7 +1,7 @@
 import { CalendarDays, FileText, LayoutGrid, Newspaper, Search as SearchIcon, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { allServices, events, formatDate, news } from '../data'
-import { Chip, Group, Row, ScreenHeader } from '../ui'
+import { Chip, Group, PageTitle, Row, ScreenHeader } from '../ui'
 
 const suggestions = ['piscinas', 'ementas', 'autocarro', 'contactos', 'lixo', 'feira']
 
@@ -27,8 +27,8 @@ export default function Search() {
   return (
     <div>
       <ScreenHeader back={false} />
-      <div className="sticky top-14 z-10 bg-paper/95 px-4 pb-3 pt-4 backdrop-blur-md">
-        <h1 className="mb-3 px-1 font-display text-[26px] text-brand-deep">Pesquisa</h1>
+      <PageTitle title="Pesquisa" subtitle="Encontre serviços, notícias e eventos." />
+      <div className="sticky top-14 z-10 bg-paper/95 px-4 pb-3 pt-1 backdrop-blur-md">
         <div className="relative">
           <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-brand" strokeWidth={2.2} />
           <input

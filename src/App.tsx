@@ -27,8 +27,8 @@ function Screens() {
   }, [loc.pathname])
 
   return (
-    <div ref={scroller} id="scroller" className="scroll-area relative flex-1 overflow-y-auto overscroll-contain bg-paper">
-      <div key={loc.pathname} className="screen-enter min-h-full pb-8">
+    <div ref={scroller} id="scroller" className="relative flex-1 overflow-y-auto overscroll-contain bg-paper">
+      <div key={loc.pathname} className="screen min-h-full pb-8">
         <Routes location={loc}>
           <Route path="/" element={<Home />} />
           <Route path="/servicos" element={<Services />} />
@@ -77,11 +77,10 @@ export default function App() {
         <div className="flex h-full items-center justify-center sm:p-6">
           <aside className="mr-14 hidden max-w-72 lg:block">
             <img src="./img/logo.jpg" alt="Município de Barcelos" className="mb-6 w-28 mix-blend-multiply" />
-            <h1 className="font-display text-3xl leading-tight text-brand-deep">App Município de Barcelos</h1>
+            <h1 className="font-display text-3xl leading-tight text-brand-deep">Barcelos no seu bolso</h1>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
-              Protótipo académico de uma app móvel para a Câmara Municipal de Barcelos. Os dados são de demonstração e nada é enviado.
+              Serviços municipais, notícias, agenda e contactos da Câmara Municipal de Barcelos, sempre à mão.
             </p>
-            <p className="mt-4 text-[13px] text-ink-faint">IEU 2026/27 · Mestrado em Engenharia Informática · IPVC</p>
           </aside>
           <div
             id="phone"

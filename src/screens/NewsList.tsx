@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { formatDate, news } from '../data'
-import { Chip, ScreenHeader } from '../ui'
+import { Chip, PageTitle, ScreenHeader } from '../ui'
 
 const cats = ['Todas', ...Array.from(new Set(news.map((n) => n.category)))]
 
@@ -13,7 +13,7 @@ export default function NewsList() {
   return (
     <div>
       <ScreenHeader back={false} />
-      <h1 className="px-5 pb-3 pt-5 font-display text-[26px] text-brand-deep">Notícias</h1>
+      <PageTitle title="Notícias" subtitle="O que acontece no concelho." />
       <div className="no-scrollbar sticky top-14 z-10 flex gap-2 overflow-x-auto bg-paper/95 px-4 py-2 backdrop-blur-md">
         {cats.map((c) => (
           <Chip key={c} active={c === cat} onClick={() => setCat(c)}>
