@@ -92,6 +92,8 @@ export default function App() {
             <Toaster
               position="top-center"
               offset={56}
+              duration={2500}
+              swipeDirections={['top', 'left', 'right']}
               toastOptions={{
                 style: { fontFamily: 'var(--font-sans)', fontSize: 14, borderRadius: 14 },
               }}
