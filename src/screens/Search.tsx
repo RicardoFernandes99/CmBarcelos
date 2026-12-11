@@ -1,0 +1,106 @@
+import { CalendarDays, FileText, LayoutGrid, Newspaper, Search as SearchIcon, X } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { allServices, events, formatDate, news } from '../data'
+import { Chip, Group, Row } from '../ui'
+
+const suggestions = ['piscinas', 'ementas', 'autocarro', 'contactos', 'lixo', 'feira']
+
+const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+
+export default function Search() {
+  const [q, setQ] = useState('')
+  const [filter, setFilter] = useState<'all' | 'services' | 'news' | 'events'>('all')
+  const term = norm(q.trim())
+
+  const results = useMemo(() => {
+    if (!term) return null
+    const has = (...f: string[]) => f.some((x) => norm(x).includes(term))
+    return {
+      services: allServices.filter((s) => has(s.name, s.desc, s.keywords)),
+      news: news.filter((n) => has(n.title, n.lead, n.category)),
+      events: events.filter((e) => has(e.title, e.place, e.category)),
+    }
+  }, [term])
+
+  const total = results ? results.services.length + results.news.length + results.events.length : 0
+
+  return (
+    <div>
+      <div className="sticky top-0 z-20 bg-paper/95 px-4 pb-3 pt-4 backdrop-blur-md">
+        <h1 className="mb-3 px-1 font-display text-[26px] text-brand-deep">Pesquisa</h1>
+        <div className="relative">
+          <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-brand" strokeWidth={2.2} />
+          <input
+            autoFocus
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Ex.: piscinas, ementas, TUBA"
+            aria-label="Pesquisar"
+            className="h-13 w-full rounded-2xl border border-line bg-surface pl-11 pr-11 text-[16px] outline-none transition-[border-color,box-shadow] duration-150 focus:border-brand focus:shadow-[0_0_0_3px_var(--color-brand-tint)] [&::-webkit-search-cancel-button]:hidden"
+          />
+          {q && (
+            <button onClick={() => setQ('')} aria-label="Limpar pesquisa" className="press absolute right-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-ink-faint">
+              <X className="size-5" />
+            </button>
+          )}
+        </div>
+        {results && (
+          <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4">
+            <Chip active={filter === 'all'} onClick={() => setFilter('all')}>Tudo · {total}</Chip>
+            <Chip active={filter === 'services'} onClick={() => setFilter('services')}>Serviços · {results.services.length}</Chip>
+            <Chip active={filter === 'news'} onClick={() => setFilter('news')}>Notícias · {results.news.length}</Chip>
+            <Chip active={filter === 'events'} onClick={() => setFilter('events')}>Agenda · {results.events.length}</Chip>
+          </div>
+        )}
+      </div>
+
+      {!results && (
+        <div className="px-5 pt-3">
+          <p className="text-[13px] font-bold text-ink-soft">Pesquisas frequentes</p>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            {suggestions.map((s) => (
+              <Chip key={s} onClick={() => setQ(s)}>
+                {s}
+              </Chip>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {results && total === 0 && (
+        <div className="px-8 pt-16 text-center">
+          <FileText className="mx-auto size-10 text-ink-faint" strokeWidth={1.5} />
+          <p className="mt-3 font-bold">Sem resultados para “{q}”</p>
+          <p className="mt-1 text-[14px] text-ink-soft">Experimente outra palavra ou consulte a lista de serviços.</p>
+        </div>
+      )}
+
+      {results && (
+        <div className="space-y-6 pt-2">
+          {(filter === 'all' || filter === 'services') && results.services.length > 0 && (
+            <Group title="Serviços">
+              {results.services.map((s) => (
+                <Row key={s.id} icon={LayoutGrid} title={s.name} subtitle={s.desc} to={s.route} href={s.external} />
+              ))}
+            </Group>
+          )}
+          {(filter === 'all' || filter === 'news') && results.news.length > 0 && (
+            <Group title="Notícias">
+              {results.news.map((n) => (
+                <Row key={n.id} icon={Newspaper} title={n.title} subtitle={formatDate(n.date, { day: 'numeric', month: 'long' })} to={`/noticias/${n.id}`} />
+              ))}
+            </Group>
+          )}
+          {(filter === 'all' || filter === 'events') && results.events.length > 0 && (
+            <Group title="Agenda">
+              {results.events.map((e) => (
+                <Row key={e.id} icon={CalendarDays} title={e.title} subtitle={`${formatDate(e.date)} · ${e.place}`} to={`/agenda/${e.id}`} />
+              ))}
+            </Group>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}

@@ -1,0 +1,30 @@
+import {
+  Building2,
+  Bus,
+  Construction,
+  Ellipsis,
+  GraduationCap,
+  Lightbulb,
+  MessagesSquare,
+  Trash2,
+  TreeDeciduous,
+  Trees,
+  TriangleAlert,
+  Waves,
+  type LucideIcon,
+} from 'lucide-react'
+
+export const iconMap: Record<string, LucideIcon> = {
+  Building2,
+  Bus,
+  Construction,
+  Ellipsis,
+  GraduationCap,
+  Lightbulb,
+  MessagesSquare,
+  Trash2,
+  TreeDeciduous,
+  Trees,
+  TriangleAlert,
+  Waves,
+}
