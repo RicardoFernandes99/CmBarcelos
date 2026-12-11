@@ -49,7 +49,7 @@ export default function MinhaRua() {
     )
 
   return (
-    <div className="flex min-h-full flex-col">
+    <div>
       <ScreenHeader title="A Minha Rua" />
       <div className="px-5 pt-4">
         <div className="flex gap-1.5" aria-label={`Passo ${step + 1} de 3`}>
@@ -64,7 +64,7 @@ export default function MinhaRua() {
         </div>
       </div>
 
-      <div key={step} className="screen-enter flex-1 px-4 pt-5">
+      <div key={step} className="screen-enter px-4 pt-5">
         {step === 0 && (
           <>
             <h1 className="px-1 text-[20px] font-bold">Que problema quer reportar?</h1>
@@ -160,7 +160,7 @@ export default function MinhaRua() {
         )}
       </div>
 
-      <div className="sticky bottom-0 flex gap-2 border-t border-line bg-paper/95 px-4 py-3 backdrop-blur-md">
+      <div className="flex gap-2 px-4 pt-6">
         {step > 0 && (
           <Button variant="secondary" onClick={() => { setStep(step - 1); setErr('') }} className="w-28">
             Anterior
