@@ -12,7 +12,6 @@ import {
   Search,
   Utensils,
   Waves,
-  X,
 } from 'lucide-react'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
@@ -80,11 +79,8 @@ export function SideMenu() {
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex items-center justify-between bg-brand px-5 pb-5 pt-6">
+        <div className="bg-brand px-5 pb-5 pt-6">
           <img src="./img/logo-branco.png" alt="Município de Barcelos" className="h-12" />
-          <button onClick={() => setOpen(false)} aria-label="Fechar menu" className="press grid size-11 place-items-center rounded-full text-white hover:bg-white/10">
-            <X className="size-6" />
-          </button>
         </div>
         <div className="scroll-area flex-1 overflow-y-auto py-3">
           {sections.map((s, i) => (
@@ -108,7 +104,6 @@ export function SideMenu() {
             </div>
           ))}
         </div>
-        <p className="border-t border-line px-6 py-4 text-[12px] leading-snug text-ink-faint">Protótipo académico · IEU 2026/27 · IPVC</p>
       </nav>
     </div>
   )
