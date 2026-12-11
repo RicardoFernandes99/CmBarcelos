@@ -33,7 +33,7 @@ export default function NewsDetail() {
         </div>
       </article>
       {related.length > 0 && (
-        <section className="mt-10 border-t border-line px-5 pt-6">
+        <section className="mt-10 px-5">
           <h2 className="text-[15px] font-bold text-ink-soft">Mais em {n.category}</h2>
           <ul className="mt-3 space-y-3">
             {related.map((r) => (
