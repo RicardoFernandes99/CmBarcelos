@@ -28,7 +28,7 @@ export default function Home() {
       <section className="no-enter relative bg-brand px-5 pb-16 pt-3 text-white">
         <div className="-mx-3 flex items-center gap-1">
           <MenuButton light />
-          <img src="./img/logo-branco.png" alt="Município de Barcelos" className="mr-auto h-12 w-auto" />
+          <img src="./img/logo-branco-hd.png" alt="Município de Barcelos" className="mr-auto h-12 w-auto" />
           <Link to="/contactos" className="press grid size-11 place-items-center rounded-full hover:bg-white/10" aria-label="Contactos">
             <Phone className="size-5" />
           </Link>

@@ -80,7 +80,7 @@ export function SideMenu() {
         }`}
       >
         <div className="bg-brand px-5 pb-5 pt-6">
-          <img src="./img/logo-branco.png" alt="Município de Barcelos" className="h-12" />
+          <img src="./img/logo-branco-hd.png" alt="Município de Barcelos" className="h-12" />
         </div>
         <div className="flex-1 overflow-y-auto py-3">
           {sections.map((s, i) => (

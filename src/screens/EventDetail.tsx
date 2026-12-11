@@ -15,7 +15,7 @@ export default function EventDetail() {
         <img src={e.image} alt="" className="aspect-[16/10] w-full object-cover object-top" />
       ) : (
         <div className="flex aspect-[16/7] items-end bg-brand-deep px-5 pb-4">
-          <img src="./img/logo-branco.png" alt="" className="h-14 opacity-25" />
+          <img src="./img/logo-branco-hd.png" alt="" className="h-14 opacity-25" />
         </div>
       )}
       <div className="px-5 pt-5">
