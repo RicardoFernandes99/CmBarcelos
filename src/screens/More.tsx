@@ -6,7 +6,7 @@ export default function More() {
   return (
     <div>
       <ScreenHeader back={false} />
-      <PageTitle title="Os meus pedidos e mais" subtitle="Acompanhe os seus pedidos e conheça o Município." />
+      <PageTitle title="Os meus pedidos e mais" />
 
       <div className="space-y-6">
         <Group title="Os meus pedidos">

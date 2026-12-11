@@ -27,7 +27,7 @@ export default function Search() {
   return (
     <div>
       <ScreenHeader back={false} />
-      <PageTitle title="Pesquisa" subtitle="Encontre serviços, notícias e eventos." />
+      <PageTitle title="Pesquisa" />
       <div className="sticky top-14 z-10 bg-paper/95 px-4 pb-3 pt-1 backdrop-blur-md">
         <div className="relative">
           <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-brand" strokeWidth={2.2} />

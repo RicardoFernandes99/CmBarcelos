@@ -13,7 +13,7 @@ export default function NewsList() {
   return (
     <div>
       <ScreenHeader back={false} />
-      <PageTitle title="Notícias" subtitle="O que acontece no concelho." />
+      <PageTitle title="Notícias" />
       <div className="no-scrollbar sticky top-14 z-10 flex gap-2 overflow-x-auto bg-paper/95 px-4 py-2 backdrop-blur-md">
         {cats.map((c) => (
           <Chip key={c} active={c === cat} onClick={() => setCat(c)}>

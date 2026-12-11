@@ -6,7 +6,7 @@ export default function Services() {
   return (
     <div>
       <ScreenHeader back={false} />
-      <PageTitle title="Serviços" subtitle="Tudo o que pode tratar com a Câmara, num só sítio." />
+      <PageTitle title="Serviços" />
       <div className="no-scrollbar sticky top-14 z-10 flex gap-2 overflow-x-auto bg-paper/95 px-4 py-2 backdrop-blur-md">
         {serviceGroups.map((g) => (
           <a
